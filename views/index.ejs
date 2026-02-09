@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>anime image pic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo+Black&display=swap"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <%- include('partilas/header.ejs') %>
+
+    <div class="container">
+      <form action="/get-photo" method="post" class="card">
+        <h1>Anime Image & Gif Generator</h1>
+
+        
+
+        <label for="category">Category</label>
+        <select name="category" id="category">
+
+          <option value="random">random</option>
+          <option value="waifu">waifu</option>
+          <option value="neko">neko</option>
+          <option value="megumin">megumin</option>
+          <option value="bully">bully</option>
+          <option value="cuddle">cuddle</option>
+          <option value="cry">cry</option>
+          <option value="hug">hug</option>
+          <option value="awoo">awoo</option>
+          <option value="pat">pat</option>
+          <option value="bonk">bonk</option>
+          <option value="yeet">yeet</option>
+          <option value="blush">blush</option>
+          <option value="smile">smile</option>
+          <option value="wave">wave</option>
+          <option value="highfive">highfive</option>
+          <option value="handhold">handhold</option>
+          <option value="nom">nom</option>
+          <option value="bite">bite</option>
+          <option value="glomp">glomp</option>
+          <option value="slap">slap</option>
+          <option value="kill">kill</option>
+          <option value="kick">kick</option>
+          <option value="happy">happy</option>
+          <option value="wink">wink</option>
+          <option value="poke">poke</option>
+          <option value="dance">dance</option>
+          <option value="cringe">cringe</option>
+        </select>
+
+        <button type="submit">Generate ✨</button>
+      </form>
+
+      <div class="photo">
+        <div class="photo-frame">
+            <% if(typeof result == "undefined"){ %>
+                <h2>select your type and enjoy</h2>
+                <% }else{ %>
+
+                    <img src="<%= result.url %>" alt="Generated anime" />
+                    <% } %>
+          
+        </div>
+        <p class="photo-hint">Your generated image will appear here ✨</p>
+      </div>
+    </div>
+
+    <%- include('partilas/footer.ejs') %>
+
+    <script src="js/script.js"></script>
+    
+  </body>
+</html>
